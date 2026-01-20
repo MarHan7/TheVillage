@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://7jhxoflpamv2"]
+
+[ext_resource type="Script" uid="uid://du4crorfyttva" path="res://scripts/entities/demon.gd" id="1_3t42y"]
+[ext_resource type="Texture2D" uid="uid://cahwp3vy6qyb7" path="res://assets/demons/demon_idle.png" id="2_ofewj"]
+[ext_resource type="Script" uid="uid://bw1o48g70uc8q" path="res://scripts/components/combat_component.gd" id="3_ofewj"]
+[ext_resource type="PackedScene" uid="uid://be6bjeg2n2imt" path="res://scenes/UI/health_bar.tscn" id="4_yt4xr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yt4xr"]
+radius = 3.0
+height = 10.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6uwn"]
+atlas = ExtResource("2_ofewj")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1cvy"]
+atlas = ExtResource("2_ofewj")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j12ep"]
+atlas = ExtResource("2_ofewj")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u20x4"]
+atlas = ExtResource("2_ofewj")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_15y58"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6uwn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1cvy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j12ep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u20x4")
+}],
+"loop": true,
+"name": &"demon_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3t42y"]
+radius = 60.0
+
+[node name="Demon" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 18
+script = ExtResource("1_3t42y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_yt4xr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_15y58")
+animation = &"demon_idle"
+frame_progress = 0.441129
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_3t42y")
+
+[node name="CombatComponent" type="Node2D" parent="."]
+script = ExtResource("3_ofewj")
+
+[node name="UILayer" type="Node2D" parent="."]
+position = Vector2(-3, -8)
+
+[node name="HealthBar" parent="UILayer" instance=ExtResource("4_yt4xr")]

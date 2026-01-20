@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://be6bjeg2n2imt"]
+
+[ext_resource type="Script" uid="uid://bwd8dp0c8oglq" path="res://scripts/UI/health_bar.gd" id="1_lpjn6"]
+
+[node name="HealthBar" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_lpjn6")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 5.0
+offset_bottom = 1.0
+color = Color(0.259294, 0.259294, 0.259294, 1)
+
+[node name="FillBar" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 5.0
+offset_bottom = 1.0
+color = Color(0.467546, 0.206226, 0.0096044, 1)

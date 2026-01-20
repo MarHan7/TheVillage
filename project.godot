@@ -1,0 +1,43 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="TheVillage"
+run/main_scene="uid://dhwknum3xfwda"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*res://scripts/managers/game_manager.gd"
+ResourceManager="*res://scripts/systems/resource_manager.gd"
+VillageManager="*res://scripts/managers/village_manager.gd"
+UIManager="*res://scenes/UI/ui.tscn"
+DemonSpawner="*res://scripts/systems/demon_spawner.gd"
+
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+2d_physics/layer_1="villager_hurtbox"
+2d_physics/layer_2="enemy_hurtbox"
+2d_physics/layer_3="villager_hitbox"
+2d_physics/layer_4="enemy_hitbox"
+2d_physics/layer_5="world"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

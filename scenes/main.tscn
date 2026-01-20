@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://dhwknum3xfwda"]
+
+[ext_resource type="Script" uid="uid://dhww6h3bsj38d" path="res://scenes/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bbjqxj2hqalxw" path="res://scenes/villager.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://7jhxoflpamv2" path="res://scenes/demon.tscn" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://pddms5j6xums" path="res://scripts/systems/camera.gd" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bbrl4e4w7xhyw" path="res://scenes/map.tscn" id="4_tbgi4"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_0wfyh")
+villager_scene = ExtResource("1_o5qli")
+demon_scene = ExtResource("3_jyhfs")
+number_of_villagers = 10
+
+[node name="Map" parent="." instance=ExtResource("4_tbgi4")]
+visible = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("3_sugp2")
+
+[node name="VillageWorld" type="Node2D" parent="."]
+
+[node name="Villagers" type="Node2D" parent="VillageWorld"]
+
+[node name="Demons" type="Node2D" parent="VillageWorld"]

@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://spq0kc4f52p4"]
+
+[ext_resource type="Script" uid="uid://cvuyb74jtxq7m" path="res://scripts/UI/dusk_panel.gd" id="1_6mmje"]
+
+[node name="DuskPanel" type="Panel"]
+script = ExtResource("1_6mmje")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 239.0
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Qui serivra de sacrifice ? "
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VillagersList" type="VBoxContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SacrificeValue" type="Label" parent="VBox"]
+layout_mode = 2
+
+[node name="ConfirmButton" type="Button" parent="VBox"]
+layout_mode = 2
+text = "SACRIFIEZ LES!!"

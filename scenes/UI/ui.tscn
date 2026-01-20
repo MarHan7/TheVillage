@@ -1,0 +1,149 @@
+[gd_scene load_steps=7 format=3 uid="uid://dihyegp1eunq3"]
+
+[ext_resource type="Script" uid="uid://dc1ny1eb7jo05" path="res://scripts/UI/ui_manager.gd" id="1_nt7q6"]
+[ext_resource type="Texture2D" uid="uid://dcyt8e8gkdyin" path="res://assets/icons/coin.png" id="2_x4jx1"]
+[ext_resource type="Texture2D" uid="uid://bh8xe1ffnwhfc" path="res://assets/icons/food_icon.png" id="3_yev5y"]
+[ext_resource type="Texture2D" uid="uid://bpm0eh8dwptnd" path="res://assets/icons/penta_icon.png" id="4_gdt2y"]
+[ext_resource type="PackedScene" uid="uid://c3mq78avx5f55" path="res://scenes/dawn_panel.tscn" id="5_8dubc"]
+[ext_resource type="PackedScene" uid="uid://spq0kc4f52p4" path="res://scenes/dusk_panel.tscn" id="6_p7vwb"]
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_nt7q6")
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.00122, 1)
+mouse_filter = 1
+
+[node name="TopBar" type="Panel" parent="HUD"]
+layout_mode = 1
+offset_right = 368.0
+offset_bottom = 50.0
+mouse_filter = 1
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopBar"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 50.0
+
+[node name="HBox" type="HBoxContainer" parent="HUD/TopBar/Margin"]
+layout_mode = 2
+
+[node name="DayInfo" type="VBoxContainer" parent="HUD/TopBar/Margin/HBox"]
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="HUD/TopBar/Margin/HBox/DayInfo"]
+layout_mode = 2
+
+[node name="PhaseLabel" type="Label" parent="HUD/TopBar/Margin/HBox/DayInfo"]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="HUD/TopBar/Margin/HBox"]
+layout_mode = 2
+
+[node name="Resources" type="HBoxContainer" parent="HUD/TopBar/Margin/HBox"]
+layout_mode = 2
+
+[node name="GoldIcon" type="TextureRect" parent="HUD/TopBar/Margin/HBox/Resources"]
+layout_mode = 2
+texture = ExtResource("2_x4jx1")
+stretch_mode = 3
+
+[node name="GoldLabel" type="Label" parent="HUD/TopBar/Margin/HBox/Resources"]
+layout_mode = 2
+
+[node name="FoodIcon" type="TextureRect" parent="HUD/TopBar/Margin/HBox/Resources"]
+layout_mode = 2
+texture = ExtResource("3_yev5y")
+stretch_mode = 3
+
+[node name="FoodLabel" type="Label" parent="HUD/TopBar/Margin/HBox/Resources"]
+layout_mode = 2
+
+[node name="DemonBar" type="HBoxContainer" parent="HUD/TopBar/Margin/HBox"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+alignment = 1
+
+[node name="DemonIcon" type="TextureRect" parent="HUD/TopBar/Margin/HBox/DemonBar"]
+layout_mode = 2
+texture = ExtResource("4_gdt2y")
+stretch_mode = 3
+
+[node name="DemonProgressBar" type="ProgressBar" parent="HUD/TopBar/Margin/HBox/DemonBar"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="SidePanel" type="Panel" parent="HUD"]
+visible = false
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_bottom = 233.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/SidePanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 183.0
+offset_bottom = 222.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="HUD/SidePanel/Margin"]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="HUD/SidePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/SidePanel/Margin/VBox/Header"]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="HUD/SidePanel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "X"
+
+[node name="Separator" type="HSeparator" parent="HUD/SidePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="ContentContainer" type="VBoxContainer" parent="HUD/SidePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="PhaseLayer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="PhaseLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DuskPanel" parent="PhaseLayer/CenterContainer" instance=ExtResource("6_p7vwb")]
+layout_mode = 2
+
+[node name="DawnPanel" parent="PhaseLayer/CenterContainer" instance=ExtResource("5_8dubc")]
+visible = false
+layout_mode = 2
